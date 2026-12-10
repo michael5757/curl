@@ -2503,7 +2503,6 @@ static CURLcode setopt_cptr_misc(struct Curl_easy *data, CURLoption option,
     else {
       /* clear the list of HSTS files */
       Curl_frzn_strs_safefree(&data->set.a.hsts_files);
-      data->state.hsts_flags = 0;
       if(!data->share || !data->share->hsts)
         /* throw away the HSTS cache unless shared */
         Curl_hsts_cleanup(&data->hsts);
