@@ -75,6 +75,7 @@ static CURLcode test_lib1926(const char *URL)
   /* use the shared HSTS cache, then stop using the share */
   easy_setopt(curl, CURLOPT_SHARE, share);
   easy_setopt(curl, CURLOPT_SHARE, NULL);
+  given = 0;
   rc = curl_easy_perform(curl);
   curl_mprintf("share unset: %d\n", (int)rc);
 
