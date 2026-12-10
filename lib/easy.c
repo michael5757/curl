@@ -74,6 +74,7 @@
 #include "bufref.h"
 #include "altsvc.h"
 #include "hsts.h"
+#include "curl_share.h"
 #include "curl_sspi.h" /* Curl_sspi_global_init()/Curl_sspi_global_cleanup() */
 #include "curlx/timeval.h" /* for curlx_now_init() */
 #include "curlx/version_win32.h" /* for curlx_verify_windows_init() */
@@ -1201,7 +1202,11 @@ void curl_easy_reset(CURL *curl)
     data->state.resolve_loaded = FALSE;
     data->state.still_connecting = FALSE;
 #ifndef CURL_DISABLE_HSTS
+    Curl_frzn_strs_safefree(&data->set.a.hsts_files);
     data->state.hsts_flags = 0;
+    if(!data->share || !data->share->hsts)
+      /* throw away the HSTS cache unless shared */
+      Curl_hsts_cleanup(&data->hsts);
 #endif
 
     /* zero out Progress data: */
