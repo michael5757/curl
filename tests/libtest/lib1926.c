@@ -82,6 +82,7 @@ static CURLcode test_lib1926(const char *URL)
   /* use the shared HSTS cache, then switch to a share without HSTS */
   easy_setopt(curl, CURLOPT_SHARE, share);
   easy_setopt(curl, CURLOPT_SHARE, share_nohsts);
+  given = 0;
   rc = curl_easy_perform(curl);
   curl_mprintf("share without HSTS: %d\n", (int)rc);
 
