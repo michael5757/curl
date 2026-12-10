@@ -1137,6 +1137,7 @@ CURL *curl_easy_duphandle(CURL *curl)
       if(!outcurl->hsts)
         goto fail;
       outcurl->hsts->flags = data->hsts->flags;
+      outcurl->state.hsts_flags = data->hsts->flags | CURLHSTS_ENABLE;
       str = CURL_EASY_STR(outcurl, STRING_HSTS);
       if(str)
         (void)Curl_hsts_loadfile(outcurl, outcurl->hsts, str);
