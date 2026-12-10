@@ -1200,6 +1200,9 @@ void curl_easy_reset(CURL *curl)
     Curl_init_userdefined(data);
     data->state.resolve_loaded = FALSE;
     data->state.still_connecting = FALSE;
+#ifndef CURL_DISABLE_HSTS
+    data->state.hsts_flags = 0;
+#endif
 
     /* zero out Progress data: */
     memset(&data->progress, 0, sizeof(struct Progress));
